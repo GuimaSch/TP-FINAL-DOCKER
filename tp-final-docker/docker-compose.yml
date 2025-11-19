@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+
+  site:
+    image: meu-site-nginx
+    container_name: site-container
+    ports:
+      - "8080:80"
+
+  app:
+    image: python:3
+    container_name: python-http
+    command: python -m http.server 8000
+    ports:
+      - "8081:8000"
